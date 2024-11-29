@@ -1,0 +1,16 @@
+Run Order,CA Concentration (%),Distance (cm),Voltage (kV),Diameter (nm),SD (nm),Fiber evaluation,Feed rate,Temperature
+1,15,6,12,1346,812,good fibers (++),2,20
+2,12,6,16,488,221,good fibers (++),2,20
+3,15,10,16,823,519,good fibers (++),2,20
+4,9,6,12,452,236,poor fibers (-),2,20
+5,12,10,12,801,382,fair fibers (+),2,20
+6,15,10,8,749,336,good fibers (++),2,20
+7,12,10,12,666,449,fair fibers (+),2,20
+8,12,14,8,977,464,fair fibers (+),2,20
+9,9,10,8,404,171,poor fibers (-),2,20
+10,12,14,16,1104,531,good fibers (++),2,20
+11,9,14,12,562,400,poor fibers (-),2,20
+12,15,14,12,1149,523,good fibers (++),2,20
+13,9,10,16,478,337,poor fibers (-),2,20
+14,12,6,8,756,470,fair fibers (+),2,20
+15,12,10,12,653,403,fair fibers (+),2,20

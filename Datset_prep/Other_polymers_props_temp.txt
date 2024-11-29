@@ -1,0 +1,46 @@
+PMMA:
+
+Density,Melting point,Glass transition temperature,Surface Tension,Tensile strength,Tensile modulus,Elongation at Break,Thermal conductivity,Coefficient of Linear Thermal Expansion,Water absorption (24h),Solubility parameter,Dielectric constant,Refractive index,Flory-Huggins Interaction Parameter,Intrinsic viscosity,Hildebrand Solubility Parameter,Monomer Molecular Weight,Crystallinity,Molecular Weight Distribution
+1.19,NaN,105,39.4,65,2.8,5,0.19,70,0.3,18.6,2.6,1.49,0.49,NaN,18.6,100.12,0,2
+
+Polyacrylonitrile (PAN):
+
+Density,Melting point,Glass transition temperature,Surface Tension,Tensile strength,Tensile modulus,Elongation at Break,Thermal conductivity,Coefficient of Linear Thermal Expansion,Water absorption (24h),Solubility parameter,Dielectric constant,Refractive index,Flory-Huggins Interaction Parameter,Intrinsic viscosity,Hildebrand Solubility Parameter,Monomer Molecular Weight,Crystallinity,Molecular Weight Distribution
+1.18,317,95,NaN,75,2.5,15,0.16,70,NaN,26.3,3.0,1.52,0.62,NaN,26.3,53.06,NaN,2
+
+Polyether ether ketone (PEEK):
+
+Density,Melting point,Glass transition temperature,Surface Tension,Tensile strength,Tensile modulus,Elongation at Break,Thermal conductivity,Coefficient of Linear Thermal Expansion,Water absorption (24h),Solubility parameter,Dielectric constant,Refractive index,Flory-Huggins Interaction Parameter,Intrinsic viscosity,Hildebrand Solubility Parameter,Monomer Molecular Weight,Crystallinity,Molecular Weight Distribution
+1.32,343,143,NaN,90,3.6,30,0.25,47,0.1,21.7,3.2,1.66,NaN,NaN,21.7,288.39,30,2
+
+Cellulose acetate (CA):
+
+Density,Melting point,Glass transition temperature,Surface Tension,Tensile strength,Tensile modulus,Elongation at Break,Thermal conductivity,Coefficient of Linear Thermal Expansion,Water absorption (24h),Solubility parameter,Dielectric constant,Refractive index,Flory-Huggins Interaction Parameter,Intrinsic viscosity,Hildebrand Solubility Parameter,Monomer Molecular Weight,Crystallinity,Molecular Weight Distribution
+1.3,230,185,40,44,1.5,5,0.2,90,NaN,22.8,3.2,1.47,0.7,NaN,22.8,NaN,NaN,NaN
+
+Polyvinyl alcohol (PVA):
+
+Density,Melting point,Glass transition temperature,Surface Tension,Tensile strength,Tensile modulus,Elongation at Break,Thermal conductivity,Coefficient of Linear Thermal Expansion,Water absorption (24h),Solubility parameter,Dielectric constant,Refractive index,Flory-Huggins Interaction Parameter,Intrinsic viscosity,Hildebrand Solubility Parameter,Monomer Molecular Weight,Crystallinity,Molecular Weight Distribution
+1.19,230,85,45,70,1.5,160,0.2,160,1.5,25.5,2.1,1.49,0.5,NaN,25.5,44.05,40,2
+
+
+Polyamide 6 (Nylon 6) (PA-6):
+
+Density,Melting point,Glass transition temperature,Surface Tension,Tensile strength,Tensile modulus,Elongation at Break,Thermal conductivity,Coefficient of Linear Thermal Expansion,Water absorption (24h),Solubility parameter,Dielectric constant,Refractive index,Flory-Huggins Interaction Parameter,Intrinsic viscosity,Hildebrand Solubility Parameter,Monomer Molecular Weight,Crystallinity,Molecular Weight Distribution
+1.13,220,47,45,80,2.5,60,0.25,100,1.2,24.8,3.4,1.53,0.6,NaN,24.8,113.16,30,2.5
+
+Polycaprolactone (PCL):
+
+Density,Melting point,Glass transition temperature,Surface Tension,Tensile strength,Tensile modulus,Elongation at Break,Thermal conductivity,Coefficient of Linear Thermal Expansion,Water absorption (24h),Solubility parameter,Dielectric constant,Refractive index,Flory-Huggins Interaction Parameter,Intrinsic viscosity,Hildebrand Solubility Parameter,Monomer Molecular Weight,Crystallinity,Molecular Weight Distribution
+1.1,60,-60,40,23,0.4,1000,0.1,110,NaN,19.9,4.1,1.46,0.5,NaN,19.9,114.14,35,2
+
+Polyurethane (PU):
+
+Density,Melting point,Glass transition temperature,Surface Tension,Tensile strength,Tensile modulus,Elongation at Break,Thermal conductivity,Coefficient of Linear Thermal Expansion,Water absorption (24h),Solubility parameter,Dielectric constant,Refractive index,Flory-Huggins Interaction Parameter,Intrinsic viscosity,Hildebrand Solubility Parameter,Monomer Molecular Weight,Crystallinity,Molecular Weight Distribution
+1.2,180,-50,35,25,0.05,500,0.03,150,0.5,18.2,6.2,1.47,0.6,NaN,18.2,86.09,NaN,2.5
+
+Polyvinylpyrrolidone (PVP):
+
+Density,Melting point,Glass transition temperature,Surface Tension,Tensile strength,Tensile modulus,Elongation at Break,Thermal conductivity,Coefficient of Linear Thermal Expansion,Water absorption (24h),Solubility parameter,Dielectric constant,Refractive index,Flory-Huggins Interaction Parameter,Intrinsic viscosity,Hildebrand Solubility Parameter,Monomer Molecular Weight,Crystallinity,Molecular Weight Distribution
+1.2,NaN,160,35,45,NaN,NaN,0.1,NaN,NaN,26.3,5.1,1.48,NaN,NaN,26.3,113.2,NaN,2.5
+
