@@ -10,6 +10,7 @@ dependencies = [
     "langchain-community>=0.3.17",
     "langchain-google-genai>=2.0.9",
     "langchain-google-vertexai>=2.0.13",
+    "langchain-openai>=0.3.6",
     "langgraph>=0.2.73",
     "matplotlib>=3.9.4",
     "notebook>=7.3.2",
