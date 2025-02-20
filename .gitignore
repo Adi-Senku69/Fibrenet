@@ -1,3 +1,4 @@
 key.json
 .env.secret
 qdrant_storage
+workspace.xml
