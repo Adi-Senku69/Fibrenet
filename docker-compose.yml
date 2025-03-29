@@ -1,0 +1,68 @@
+volumes:
+    langgraph-data:
+        driver: local
+    shared-data:
+      driver: local
+services:
+    langgraph-redis:
+        image: redis:6
+        healthcheck:
+            test: redis-cli ping
+            interval: 5s
+            timeout: 1s
+            retries: 5
+        ports:
+            - "6379:6379"
+    langgraph-postgres:
+        image: postgres:16
+        ports:
+            - "5432:5432"
+        environment:
+            POSTGRES_DB: postgres
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres
+        volumes:
+            - langgraph-data:/var/lib/postgresql/data
+        healthcheck:
+            test: pg_isready -U postgres
+            start_period: 10s
+            timeout: 1s
+            retries: 5
+            interval: 5s
+    qdrant:
+      image: qdrant/qdrant
+      ports:
+        - "6333:6333"
+        - "6334:6334"
+      volumes:
+        - "./qdrant_storage:/qdrant/storage:z"
+
+    upload-server:
+      image: "upload-server"
+      ports:
+        - "9000:9000"
+      volumes:
+        - shared-data:/app/docs
+    langgraph-api:
+        image: "nano-ai"
+        ports:
+            - "8123:8000"
+        volumes:
+          - shared-data:/deps/__outer_deployment/src/docs
+        depends_on:
+            langgraph-redis:
+                condition: service_healthy
+            langgraph-postgres:
+                condition: service_healthy
+            qdrant:
+              condition: service_started
+            upload-server:
+              condition: service_started
+        environment:
+            REDIS_URI: redis://langgraph-redis:6379
+            OPENAI_API_KEY: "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"
+            LANGSMITH_API_KEY: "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"
+            TAVILY_API_KEY: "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"
+            HF_TOKEN: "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"
+            GOOGLE_APPLICATION_CREDENTIALS: "./key.json"
+            POSTGRES_URI: postgres://postgres:postgres@langgraph-postgres:5432/postgres?sslmode=disable

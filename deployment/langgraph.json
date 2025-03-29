@@ -1,0 +1,10 @@
+{
+  "dockerfile_lines": [],
+  "graphs": {
+    "nano-ai": "./merged_graphs.py:final_graph"
+  },
+  "python_version": "3.12",
+  "dependencies": [
+    "."
+  ]
+}
