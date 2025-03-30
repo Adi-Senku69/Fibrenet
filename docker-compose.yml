@@ -60,9 +60,5 @@ services:
               condition: service_started
         environment:
             REDIS_URI: redis://langgraph-redis:6379
-            OPENAI_API_KEY: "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"
-            LANGSMITH_API_KEY: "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"
-            TAVILY_API_KEY: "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"
-            HF_TOKEN: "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"
             GOOGLE_APPLICATION_CREDENTIALS: "./key.json"
             POSTGRES_URI: postgres://postgres:postgres@langgraph-postgres:5432/postgres?sslmode=disable
