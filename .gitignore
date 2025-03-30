@@ -3,3 +3,4 @@ key.json
 qdrant_storage
 workspace.xml
 .idea
+.env

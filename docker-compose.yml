@@ -3,6 +3,16 @@ volumes:
         driver: local
     shared-data:
       driver: local
+secrets:
+  langsmith:
+    environment: "LANGSMITH_API_KEY"
+  tavily:
+    environment: "TAVILY_API_KEY"
+  openai:
+    environment: "OPENAI_API_KEY"
+  hugging_face:
+    environment: "HF_TOKEN"
+
 services:
     langgraph-redis:
         image: redis:6
@@ -58,6 +68,8 @@ services:
               condition: service_started
             upload-server:
               condition: service_started
+        env_file:
+          - .env
         environment:
             REDIS_URI: redis://langgraph-redis:6379
             GOOGLE_APPLICATION_CREDENTIALS: "./key.json"

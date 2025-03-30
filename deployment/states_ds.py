@@ -49,6 +49,7 @@ class ResearchGraphState(TypedDict):
     content: str # Content for the final report
     conclusion: str # Conclusion for the final report
     final_report: str # Final report
+    max_turns: int
 
 class ChatbotInput(MessagesState):
     file_path: str
@@ -61,7 +62,7 @@ class ChatbotOutput(MessagesState):
     output: str
 
 class RetrieveQuery(BaseModel):
-    retrieve_query: str = Field(description="The query used to retrieve context from the vector stroe")
+    retrieve_query: str = Field(description="The query used to retrieve context from the vector store")
 
 class FinalGraphState(MessagesState):
     topic: str
@@ -71,6 +72,7 @@ class FinalGraphState(MessagesState):
     prompt: str
     output: str
     to_display: str
+    max_turns: int
 
 class StackCheck(BaseModel):
     stack: str = Field(description="The stack to route to")
