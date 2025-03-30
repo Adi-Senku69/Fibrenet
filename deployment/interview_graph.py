@@ -16,17 +16,19 @@ def create_analysts(state: GenerateAnalystState):
     """Create analysts"""
     topic = state["topic"]
     max_analysts = state["max_analysts"]
-    human_analyst_feedback = state.get("human_analyst_feedback", "")
+    human_analyst_feedback = state.get("human_analyst_feedback")
     llm_structured = llm.with_structured_output(Perspectives)
     runnable_structured = create_analyst_prompt | llm_structured
     response = runnable_structured.invoke({'topic': topic, 'max_analysts': max_analysts, 'human_analyst_feedback': human_analyst_feedback})
-    return {'analysts': response.analysts}
+    state['analysts'] = response.analysts
+    return state
 
 def initiate_all_interviews(state: ResearchGraphState):
     """ This is the "map" step where we run each interview sub-graph using Send API """
 
     # Check if human feedback
     human_analyst_feedback=state.get('human_analyst_feedback')
+    # print("p----------------------------------------------------------------------------------------", human_analyst_feedback)
     if human_analyst_feedback:
         # Return to create_analysts
         return "create_analysts"
@@ -34,7 +36,7 @@ def initiate_all_interviews(state: ResearchGraphState):
     # Otherwise kick off interviews in parallel via Send() API
     else:
         topic = state["topic"][-1]
-        return [Send("conduct_interview", {"analyst": analyst,
+        return [Send("conduct_interview", {"analyst": Analyst.model_validate(analyst),
                                            "messages": [HumanMessage(
                                                content=f"So you said you were writing an article on {topic}?"
                                            )
@@ -259,7 +261,7 @@ def route_messages(state: InterviewState, name:str = 'expert'):
     # This router is used after each question-answer pair
     # This checks if the number of responses exceed the number of turns
     messages = state['messages']
-    max_num_turns = state.get("max_num_turns", 2)
+    max_num_turns = state.get("max_turns", 2)
 
     max_responses = len(
         [m for m in messages if isinstance(m, AIMessage) and m.name == name]
@@ -331,4 +333,4 @@ builder.add_edge("conduct_interview", "write_conclusion")
 builder.add_edge(["write_conclusion", "write_report", "write_introduction"], "finalize_report")
 builder.add_edge("finalize_report", END)
 
-graph_interview = builder.compile(interrupt_after=['human_feedback'])
+graph_interview = builder.compile(interrupt_before=['human_feedback'])

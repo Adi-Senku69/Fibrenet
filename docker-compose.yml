@@ -3,6 +3,16 @@ volumes:
         driver: local
     shared-data:
       driver: local
+secrets:
+  langsmith:
+    environment: "LANGSMITH_API_KEY"
+  tavily:
+    environment: "TAVILY_API_KEY"
+  openai:
+    environment: "OPENAI_API_KEY"
+  hugging_face:
+    environment: "HF_TOKEN"
+
 services:
     langgraph-redis:
         image: redis:6
@@ -58,11 +68,9 @@ services:
               condition: service_started
             upload-server:
               condition: service_started
+        env_file:
+          - .env
         environment:
             REDIS_URI: redis://langgraph-redis:6379
-            OPENAI_API_KEY: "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"
-            LANGSMITH_API_KEY: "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"
-            TAVILY_API_KEY: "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"
-            HF_TOKEN: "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"
             GOOGLE_APPLICATION_CREDENTIALS: "./key.json"
             POSTGRES_URI: postgres://postgres:postgres@langgraph-postgres:5432/postgres?sslmode=disable
