@@ -3,15 +3,6 @@ volumes:
         driver: local
     shared-data:
       driver: local
-secrets:
-  langsmith:
-    environment: "LANGSMITH_API_KEY"
-  tavily:
-    environment: "TAVILY_API_KEY"
-  openai:
-    environment: "OPENAI_API_KEY"
-  hugging_face:
-    environment: "HF_TOKEN"
 
 services:
     langgraph-redis:
