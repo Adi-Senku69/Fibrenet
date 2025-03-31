@@ -30,13 +30,13 @@ services:
             timeout: 1s
             retries: 5
             interval: 5s
-    qdrant:
-      image: qdrant/qdrant
-      ports:
-        - "6333:6333"
-        - "6334:6334"
-      volumes:
-        - "./qdrant_storage:/qdrant/storage:z"
+#    qdrant:
+#      image: qdrant/qdrant:latest
+#      ports:
+#        - "6333:6333"
+#        - "6334:6334"
+#      volumes:
+#        - "./qdrant_storage:/qdrant/storage:z"
 
     upload-server:
       image: "upload-server"
@@ -55,13 +55,12 @@ services:
                 condition: service_healthy
             langgraph-postgres:
                 condition: service_healthy
-            qdrant:
-              condition: service_started
+#            qdrant:
+#              condition: service_started
             upload-server:
               condition: service_started
         env_file:
           - .env
         environment:
             REDIS_URI: redis://langgraph-redis:6379
-            GOOGLE_APPLICATION_CREDENTIALS: "./key.json"
             POSTGRES_URI: postgres://postgres:postgres@langgraph-postgres:5432/postgres?sslmode=disable

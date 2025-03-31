@@ -51,7 +51,7 @@ class PDFHandler(FileSystemEventHandler):
         if not client.collection_exists(collection_name=QDRANT_COLLECTION):
             client.create_collection(
                 collection_name=QDRANT_COLLECTION,
-                vectors_config=VectorParams(size=768, distance=Distance.COSINE)
+                vectors_config=VectorParams(size=768, distance=Distance.COSINE),
             )
 
         # Add documents to Qdrant
@@ -71,6 +71,7 @@ class PDFHandler(FileSystemEventHandler):
 def update_retriever():
     """Manually refreshes the retriever (useful before querying)."""
     global retriever
+
     retriever = QdrantVectorStore.from_existing_collection(
         collection_name=QDRANT_COLLECTION,
         embedding=embeddings,
