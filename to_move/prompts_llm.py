@@ -227,7 +227,7 @@ Convert this prompt into a well-structured web search query"""),
 
 generate_prompt = ChatPromptTemplate.from_messages([
     ("system", """
-    You are an assistant who helps in answering questions, based on the context. Understand the prompt, and answer the question with respect to the context provided and the history. If the prompt provided and the context are not semantically matching, then reply with I don't know the answer. If the question is generic try to provide the answer based on history.
+    You are an assistant who helps in answering questions, based on the context. Understand the prompt, and answer the question with respect to the context provided. If the prompt provided can be answered using the previous messages, then answer them. If the prompt provided is not semantically matching with the context, then return I do not know the answer.
     Understand the context and then provide the answer. Give a detailed answer.
     This is the context: {context}
     """),

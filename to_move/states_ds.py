@@ -39,7 +39,7 @@ class InterviewStateOutput(MessagesState):
 class SearchQuery(BaseModel):
     search_query: str = Field(description="Search query for retrieval")
 
-class ResearchGraphState(TypedDict):
+class ResearchGraphState(MessagesState):
     topic: Annotated[list, operator.add] # Research topic
     max_analysts: int # Number of analysts
     human_analyst_feedback: str # Human feedback
