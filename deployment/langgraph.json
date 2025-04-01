@@ -3,6 +3,7 @@
   "graphs": {
     "nano-ai": "./merged_graphs.py:final_graph"
   },
+  "env": "../.env",
   "python_version": "3.12",
   "dependencies": [
     "."

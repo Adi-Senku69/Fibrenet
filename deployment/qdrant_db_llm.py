@@ -3,10 +3,10 @@ from qdrant_client.http.models import VectorParams, Distance
 from watchdog.observers import Observer
 from langchain_community.document_loaders import PyMuPDFLoader
 from langchain_qdrant import QdrantVectorStore
-from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from concurrent.futures import ThreadPoolExecutor
 from watchdog.events import FileSystemEventHandler
+from langchain_openai import OpenAIEmbeddings
 import threading
 
 
@@ -17,7 +17,7 @@ QDRANT_COLLECTION = "pdf-store"
 QDRANT_URL = "http://qdrant:6333"
 
 client = QdrantClient(QDRANT_URL)
-embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-base-v2")
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 executor = ThreadPoolExecutor(max_workers=4)  # Adjust as needed
 all_pdfs_processed = threading.Event()
 

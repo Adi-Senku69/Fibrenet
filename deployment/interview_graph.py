@@ -1,3 +1,4 @@
+import os
 from langgraph.graph import END, StateGraph, START
 from langgraph.constants import Send
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
@@ -7,8 +8,6 @@ from langchain_core.messages import get_buffer_string
 from states_ds import *
 from prompts_llm import *
 import qdrant_db_llm
-
-# retriever = qdrant_db_llm.get_retriever()
 
 tavily_search = TavilySearchResults(max_results=3)
 
@@ -20,27 +19,25 @@ def create_analysts(state: GenerateAnalystState):
     llm_structured = llm.with_structured_output(Perspectives)
     runnable_structured = create_analyst_prompt | llm_structured
     response = runnable_structured.invoke({'topic': topic, 'max_analysts': max_analysts, 'human_analyst_feedback': human_analyst_feedback})
-    state['analysts'] = response.analysts
-    return state
+    return {'analysts': response.analysts}
 
 def initiate_all_interviews(state: ResearchGraphState):
     """ This is the "map" step where we run each interview sub-graph using Send API """
 
     # Check if human feedback
     human_analyst_feedback=state.get('human_analyst_feedback')
-    # print("p----------------------------------------------------------------------------------------", human_analyst_feedback)
     if human_analyst_feedback:
         # Return to create_analysts
         return "create_analysts"
 
     # Otherwise kick off interviews in parallel via Send() API
     else:
-        topic = state["topic"][-1]
+        topic = state["topic"]
         return [Send("conduct_interview", {"analyst": Analyst.model_validate(analyst),
                                            "messages": [HumanMessage(
                                                content=f"So you said you were writing an article on {topic}?"
                                            )
-                                                       ], "topic": [topic]}) for analyst in state["analysts"]]
+                                                       ], "topic": topic}) for analyst in state["analysts"]]
 
 report_writer_instructions = """You are a technical writer creating a report on this overall topic:
 
@@ -91,7 +88,7 @@ def should_continue(state: GenerateAnalystState):
 def write_report(state: ResearchGraphState):
     # Full set of sections
     sections = state["sections"]
-    topic = state["topic"][-1]
+    topic = state["topic"]
 
     # Concat all sections together
     formatted_str_sections = "\n\n".join([f"{section}" for section in sections])
@@ -126,7 +123,7 @@ Here are the sections to reflect on for writing: {formatted_str_sections}"""
 def write_introduction(state: ResearchGraphState):
     # Full set of sections
     sections = state["sections"]
-    topic = state["topic"][-1]
+    topic = state["topic"]
 
     # Concat all sections together
     formatted_str_sections = "\n\n".join([f"{section}" for section in sections])
@@ -140,7 +137,7 @@ def write_introduction(state: ResearchGraphState):
 def write_conclusion(state: ResearchGraphState):
     # Full set of sections
     sections = state["sections"]
-    topic = state["topic"][-1]
+    topic = state["topic"]
 
     # Concat all sections together
     formatted_str_sections = "\n\n".join([f"{section}" for section in sections])
@@ -211,27 +208,27 @@ def search_wikipedia(state: InterviewState):
     return {'context': [formatted_search_docs]}
 
 def search_documents(state: InterviewState):
-    qdrant_db_llm.update_retriever()
-    retriever = qdrant_db_llm.get_retriever()
-    last_human_message = state['topic'][-1]
-    llm_structured = llm.with_structured_output(RetrieveQuery)
-    runnable_query_structured = retrieve_query_prompt | llm_structured
-    result = runnable_query_structured.invoke({'prompt': last_human_message})
-    query = result.retrieve_query
-    docs = retriever.invoke(query)
-    context = ""
-    subject_written = False
-    for doc in docs:
-        content = doc.metadata["subject"]
-        if content and not subject_written:
-            context = context + " " + content
-            subject_written = True
-        content = doc.page_content
-        if content:
-            context = context + " " + content
-
-    state['context'] = [context]
-    return state
+    context = []
+    if os.listdir("./docs"):
+        qdrant_db_llm.update_retriever()
+        retriever = qdrant_db_llm.get_retriever()
+        last_human_message = state['topic']
+        llm_structured = llm.with_structured_output(RetrieveQuery)
+        runnable_query_structured = retrieve_query_prompt | llm_structured
+        result = runnable_query_structured.invoke({'prompt': last_human_message})
+        query = result.retrieve_query
+        docs = retriever.invoke(query)
+        context = ""
+        subject_written = False
+        for doc in docs:
+            content = doc.metadata["subject"]
+            if content and not subject_written:
+                context = context + " " + content
+                subject_written = True
+            content = doc.page_content
+            if content:
+                context = context + " " + content
+    return {"context": context}
 
 def generate_answer(state: InterviewState):
     """Node to answer the questions from the analyst"""
@@ -284,7 +281,7 @@ def write_section(state: InterviewState):
 
     interview = state["interview"]
     context = state["context"]
-    analyst = state["analyst"]
+    # analyst = state["analyst"]
     runnable = write_prompt | llm
     section = runnable.invoke({'interview': interview, 'context': context }) # 'context': analyst.description
 

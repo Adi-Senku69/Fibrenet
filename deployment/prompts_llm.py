@@ -1,9 +1,9 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
-from langchain_google_genai import ChatGoogleGenerativeAI
+
 
 llm = ChatOpenAI(model="gpt-4o", temperature=0.4, top_p=0.35)
-llm_chat = ChatGoogleGenerativeAI(model="gemini-2.0-flash-001", temperature=0.3, top_p=0.28)
+
 
 analyst_instructions = """
 You are tasked with creating a set of AI personas. Follow these instructions carefully:

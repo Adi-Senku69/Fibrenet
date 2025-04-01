@@ -4,3 +4,4 @@ qdrant_storage
 workspace.xml
 .idea
 .env
+.langgraph_api

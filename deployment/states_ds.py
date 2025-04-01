@@ -25,7 +25,7 @@ class GenerateAnalystState(TypedDict):
     analysts: List[Analyst] # Analyst asking questions
 
 class InterviewState(MessagesState):
-    topic: Annotated[list, operator.add]
+    topic: str
     max_turns: int
     context: Annotated[list, operator.add]
     analyst: Analyst
@@ -33,7 +33,6 @@ class InterviewState(MessagesState):
     sections: list # Final key we duplicate in outer state for Send() API
 
 class InterviewStateOutput(MessagesState):
-    topic: Annotated[list, operator.add]
     sections: list
 
 class SearchQuery(BaseModel):
