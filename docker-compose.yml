@@ -31,7 +31,7 @@ services:
             retries: 5
             interval: 5s
     qdrant:
-      image: qdrant/qdrant
+      image: "qdrant"
       ports:
         - "6333:6333"
         - "6334:6334"
@@ -45,7 +45,7 @@ services:
       volumes:
         - shared-data:/app/docs
     langgraph-api:
-        image: "nano-ai"
+        image: "ishigamisenku6907/nano-ai"
         ports:
             - "8123:8000"
         volumes:
@@ -63,5 +63,4 @@ services:
           - .env
         environment:
             REDIS_URI: redis://langgraph-redis:6379
-            GOOGLE_APPLICATION_CREDENTIALS: "./key.json"
             POSTGRES_URI: postgres://postgres:postgres@langgraph-postgres:5432/postgres?sslmode=disable

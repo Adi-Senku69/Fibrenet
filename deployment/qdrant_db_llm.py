@@ -51,7 +51,7 @@ class PDFHandler(FileSystemEventHandler):
         if not client.collection_exists(collection_name=QDRANT_COLLECTION):
             client.create_collection(
                 collection_name=QDRANT_COLLECTION,
-                vectors_config=VectorParams(size=768, distance=Distance.COSINE)
+                vectors_config=VectorParams(size=1536, distance=Distance.COSINE)
             )
 
         # Add documents to Qdrant
