@@ -14,7 +14,7 @@ import threading
 # Configuration
 WATCH_DIRECTORY = "./docs"  # Change this
 QDRANT_COLLECTION = "pdf-store"
-QDRANT_URL = "http://qdrant:6333"
+QDRANT_URL = "http://qdrant/qdrant:6333"
 
 client = QdrantClient(QDRANT_URL)
 embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
