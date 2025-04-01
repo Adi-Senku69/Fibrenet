@@ -14,7 +14,7 @@ import threading
 # Configuration
 WATCH_DIRECTORY = "./docs"  # Change this
 QDRANT_COLLECTION = "pdf-store"
-QDRANT_URL = "http://qdrant:6333"
+QDRANT_URL = "http://qdrant/qdrant:6333"
 
 client = QdrantClient(QDRANT_URL)
 embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
@@ -51,7 +51,7 @@ class PDFHandler(FileSystemEventHandler):
         if not client.collection_exists(collection_name=QDRANT_COLLECTION):
             client.create_collection(
                 collection_name=QDRANT_COLLECTION,
-                vectors_config=VectorParams(size=768, distance=Distance.COSINE)
+                vectors_config=VectorParams(size=1536, distance=Distance.COSINE)
             )
 
         # Add documents to Qdrant

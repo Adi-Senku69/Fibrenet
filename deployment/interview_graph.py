@@ -209,7 +209,8 @@ def search_wikipedia(state: InterviewState):
 
 def search_documents(state: InterviewState):
     context = []
-    if os.listdir("./docs"):
+    docs_check = os.listdir("./docs")
+    if docs_check:
         qdrant_db_llm.update_retriever()
         retriever = qdrant_db_llm.get_retriever()
         last_human_message = state['topic']
@@ -228,6 +229,8 @@ def search_documents(state: InterviewState):
             content = doc.page_content
             if content:
                 context = context + " " + content
+
+        context = [context]
     return {"context": context}
 
 def generate_answer(state: InterviewState):

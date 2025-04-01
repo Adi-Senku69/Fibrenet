@@ -45,7 +45,7 @@ services:
       volumes:
         - shared-data:/app/docs
     langgraph-api:
-        image: "nano-ai"
+        image: "ishigamisenku6907/nano-ai"
         ports:
             - "8123:8000"
         volumes:
@@ -63,5 +63,4 @@ services:
           - .env
         environment:
             REDIS_URI: redis://langgraph-redis:6379
-            GOOGLE_APPLICATION_CREDENTIALS: "./key.json"
             POSTGRES_URI: postgres://postgres:postgres@langgraph-postgres:5432/postgres?sslmode=disable
