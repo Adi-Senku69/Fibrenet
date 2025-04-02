@@ -44,29 +44,29 @@ def search_wikipedia_bot(state: ChatbotInput):
     return {'context': [formatted_search_docs]}
 
 def retrieve_context(state: ChatbotInput):
-    # try:
-    qdrant_db_llm.update_retriever()
-    retriever = qdrant_db_llm.get_retriever()
-    last_human_message = state['topic']
-    llm_structured = llm.with_structured_output(RetrieveQuery)
-    runnable_query_structured = retrieve_query_prompt | llm_structured
-    result = runnable_query_structured.invoke({'prompt': last_human_message})
-    query = result.retrieve_query
-    docs = retriever.invoke(query)
-    context = ""
-    subject_written = False
-    for doc in docs:
-        content = doc.metadata["subject"]
-        if content and not subject_written:
-            context = context + " " + content
-            subject_written = True
-        content = doc.page_content
-        if content:
-            context = context + " " + content
+    try:
+        qdrant_db_llm.update_retriever()
+        retriever = qdrant_db_llm.get_retriever()
+        last_human_message = state['topic']
+        llm_structured = llm.with_structured_output(RetrieveQuery)
+        runnable_query_structured = retrieve_query_prompt | llm_structured
+        result = runnable_query_structured.invoke({'prompt': last_human_message})
+        query = result.retrieve_query
+        docs = retriever.invoke(query)
+        context = ""
+        subject_written = False
+        for doc in docs:
+            content = doc.metadata["subject"]
+            if content and not subject_written:
+                context = context + " " + content
+                subject_written = True
+            content = doc.page_content
+            if content:
+                context = context + " " + content
 
-    return {'context': [context]}
-    # except:
-    #     return {'context': []}
+        return {'context': [context]}
+    except:
+        return {'context': []}
 
 def generate(state: ChatbotInput):
     last_human_message = state['prompt']
