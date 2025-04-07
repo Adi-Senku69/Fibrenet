@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-deployment
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres-deployment
+
+  template:
+    metadata:
+      labels:
+        app: postgres-deployment
+
+    spec:
+      containers:
+        - name: "postgres"
+          image: postgres:16
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: postgres
+            - name: POSTGRES_USER
+              value: postgres
+            - name: POSTGRES_PASSWORD
+              value: postgres
+          volumeMounts:
+            - mountPath: /var/lib/postgresql/data
+              name: langgraph-data
+      volumes:
+        - name: langgraph-data
+          emptyDir: {}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "langgraph-postgres"
+
+spec:
+  selector:
+    app: postgres-deployment
+
+  ports:
+    - name: http
+      port: 5432
+      targetPort: 5432
