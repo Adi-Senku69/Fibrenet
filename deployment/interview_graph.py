@@ -5,9 +5,15 @@ from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 from langchain_community.tools import TavilySearchResults
 from langchain_community.document_loaders import WikipediaLoader
 from langchain_core.messages import get_buffer_string
+from langchain_openai import OpenAIEmbeddings
+from langchain_qdrant import QdrantVectorStore
 from states_ds import *
 from prompts_llm import *
-import qdrant_db_llm
+
+
+QDRANT_COLLECTION = "pdf-store"
+QDRANT_URL = "http://qdrant:6333"
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
 tavily_search = TavilySearchResults(max_results=3)
 
@@ -211,8 +217,11 @@ def search_documents(state: InterviewState):
     context = []
     docs_check = os.listdir("./docs")
     if docs_check:
-        qdrant_db_llm.update_retriever()
-        retriever = qdrant_db_llm.get_retriever()
+        retriever = QdrantVectorStore.from_existing_collection(
+            collection_name=QDRANT_COLLECTION,
+            embedding=embeddings,
+            url=QDRANT_URL
+        ).as_retriever(search_type="mmr")
         last_human_message = state['topic']
         llm_structured = llm.with_structured_output(RetrieveQuery)
         runnable_query_structured = retrieve_query_prompt | llm_structured

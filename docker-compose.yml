@@ -26,7 +26,6 @@ services:
             - langgraph-data:/var/lib/postgresql/data
         healthcheck:
             test: pg_isready -U postgres
-            start_period: 10s
             timeout: 1s
             retries: 5
             interval: 5s
@@ -47,18 +46,14 @@ services:
     langgraph-api:
         image: "ishigamisenku6907/nano-ai"
         ports:
-            - "8123:8000"
+          - "8123:8000"
         volumes:
           - shared-data:/deps/__outer_deployment/src/docs
         depends_on:
-            langgraph-redis:
-                condition: service_healthy
-            langgraph-postgres:
-                condition: service_healthy
-            qdrant:
-              condition: service_started
-            upload-server:
-              condition: service_started
+          - langgraph-redis
+          - langgraph-postgres
+          - qdrant
+          - upload-server
         env_file:
           - .env
         environment:

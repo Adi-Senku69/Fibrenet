@@ -1,3 +1,8 @@
 fastapi
 uvicorn
 python-multipart
+qdrant-client
+langchain-openai
+langchain-qdrant
+langchain-community
+pymupdf

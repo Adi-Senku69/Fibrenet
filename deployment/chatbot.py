@@ -4,9 +4,13 @@ from langchain_community.tools import TavilySearchResults
 from langchain_core.messages import HumanMessage
 from langchain_community.document_loaders import WikipediaLoader
 from langgraph.graph import END, StateGraph, START
-import qdrant_db_llm
+from langchain_openai import OpenAIEmbeddings
+from langchain_qdrant import QdrantVectorStore
 
 tavily_search = TavilySearchResults(max_results=3)
+QDRANT_COLLECTION = "pdf-store"
+QDRANT_URL = "http://qdrant:6333"
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
 def get_last_human_message(messages: list) -> str:
     for message in reversed(messages):
@@ -45,8 +49,11 @@ def search_wikipedia_bot(state: ChatbotInput):
 
 def retrieve_context(state: ChatbotInput):
     try:
-        qdrant_db_llm.update_retriever()
-        retriever = qdrant_db_llm.get_retriever()
+        retriever = QdrantVectorStore.from_existing_collection(
+            collection_name=QDRANT_COLLECTION,
+            embedding=embeddings,
+            url=QDRANT_URL
+        ).as_retriever(search_type="mmr")
         last_human_message = state['topic']
         llm_structured = llm.with_structured_output(RetrieveQuery)
         runnable_query_structured = retrieve_query_prompt | llm_structured

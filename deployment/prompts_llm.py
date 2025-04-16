@@ -2,7 +2,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
 
-llm = ChatOpenAI(model="gpt-4o", temperature=0.4, top_p=0.35)
+llm = ChatOpenAI(model="gpt-4o", temperature=0, top_p=0.28)
 
 
 analyst_instructions = """
